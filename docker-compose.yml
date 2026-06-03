@@ -1,0 +1,72 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# TunerRelay  –  docker-compose.yml
+#
+# The web GUI is at  http://<your-ip>:5004/ui
+# Use it to add devices (Xtream/M3U), upload XMLTV, and map channels.
+# No CLI args needed — everything is saved to ./data
+#
+# SSDP auto-discovery requires host networking on Linux.
+#
+#   Linux (recommended):
+#       docker compose --profile host up -d --build
+#
+#   Mac / Windows:
+#       docker compose --profile bridge up -d --build
+#       Then add the tuner manually: http://<your-lan-ip>:5004/discover.json
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── Linux: host networking (SSDP auto-discovery works) ────────────────────
+  tunerrelay-host:
+    profiles: [host]
+    build: .
+    image: tunerrelay:latest
+    container_name: tunerrelay
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      TR_DATA_DIR:  "${TR_DATA_DIR:-/data}"
+      TR_PORT:      "${TR_PORT:-5004}"
+      TR_NO_SSDP:   "${TR_NO_SSDP:-0}"
+      TR_DEBUG:     "${TR_DEBUG:-0}"
+      # Optional overrides — normally configured via the GUI:
+      PLAYLIST:     "${PLAYLIST:-}"
+      TR_HOST:      "${TR_HOST:-}"
+      TR_TUNERS:    "${TR_TUNERS:-}"
+      TR_DEVICE_ID: "${TR_DEVICE_ID:-}"
+      TR_XMLTV:     "${TR_XMLTV:-}"
+      TR_MAP:       "${TR_MAP:-}"
+    volumes:
+      - ./data:/data          # GUI uploads and config are saved here
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  # ── Mac / Windows: bridge networking (add tuner URL manually) ─────────────
+  tunerrelay-bridge:
+    profiles: [bridge]
+    build: .
+    image: tunerrelay:latest
+    container_name: tunerrelay
+    restart: unless-stopped
+    ports:
+      - "${TR_PORT:-5004}:5004"
+    environment:
+      TR_DATA_DIR:  "${TR_DATA_DIR:-/data}"
+      TR_PORT:      "${TR_PORT:-5004}"
+      TR_NO_SSDP:   "1"            # SSDP doesn't work through Docker NAT
+      TR_DEBUG:     "${TR_DEBUG:-0}"
+      # With bridge networking, set TR_HOST to the Docker host's LAN IP so the
+      # lineup advertises a reachable address instead of the container IP.
+      PLAYLIST:     "${PLAYLIST:-}"
+      TR_HOST:      "${TR_HOST:-}"
+      TR_TUNERS:    "${TR_TUNERS:-}"
+      TR_DEVICE_ID: "${TR_DEVICE_ID:-}"
+      TR_XMLTV:     "${TR_XMLTV:-}"
+      TR_MAP:       "${TR_MAP:-}"
+    volumes:
+      - ./data:/data
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }

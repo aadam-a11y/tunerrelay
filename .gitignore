@@ -1,0 +1,18 @@
+# Runtime data (config, devices, channel maps, EPG, logos) — may contain
+# provider credentials. Never commit.
+data/
+*.json
+!.devcontainer/*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Editor / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/

@@ -1,0 +1,4 @@
+# Keep the build context tiny — only ship what the image needs.
+*
+!tunerrelay.py
+!docker-entrypoint.sh
