@@ -3106,7 +3106,7 @@ function esc(s) {
 function devAddRow() {
   _devices.push({id:'', name:'New Device', playlist_source:'url', playlist:'',
                  xtream_url:'', xtream_username:'', xtream_password:'',
-                 tuners:2, enabled:true, active:0});
+                 tuners:1, enabled:true, active:0});
   devEdit(_devices.length - 1);
 }
 
@@ -3121,7 +3121,7 @@ function devEdit(i) {
   document.getElementById('dev-edit-xtream-url').value  = d.xtream_url || '';
   document.getElementById('dev-edit-xtream-user').value = d.xtream_username || '';
   document.getElementById('dev-edit-xtream-pass').value = d.xtream_password || '';
-  document.getElementById('dev-edit-tuners').value = d.tuners || 2;
+  document.getElementById('dev-edit-tuners').value = d.tuners || 1;
   devToggleSrc(d.playlist_source || 'url');
   const modal = document.getElementById('dev-modal');
   modal.style.display = 'flex';
@@ -3153,7 +3153,7 @@ function devModalSave() {
     xtream_url:       document.getElementById('dev-edit-xtream-url').value.trim(),
     xtream_username:  document.getElementById('dev-edit-xtream-user').value.trim(),
     xtream_password:  document.getElementById('dev-edit-xtream-pass').value,
-    tuners:           parseInt(document.getElementById('dev-edit-tuners').value) || 2,
+    tuners:           parseInt(document.getElementById('dev-edit-tuners').value) || 1,
   };
   document.getElementById('dev-modal').style.display = 'none';
   renderDevices();
@@ -3467,7 +3467,7 @@ UI_HTML = """<!DOCTYPE html>
 
         <label style="display:block;margin-bottom:1.2rem">
           <span style="color:#aaa;font-size:0.85rem">Max Simultaneous Streams (Tuners)</span>
-          <input type="number" id="dev-edit-tuners" class="form-control" style="display:block;width:100px;margin-top:0.25rem" min="1" max="99" value="2">
+          <input type="number" id="dev-edit-tuners" class="form-control" style="display:block;width:100px;margin-top:0.25rem" min="1" max="99" value="1">
         </label>
 
         <div style="display:flex;gap:0.75rem;justify-content:flex-end">
