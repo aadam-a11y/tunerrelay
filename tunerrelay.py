@@ -3179,7 +3179,7 @@ async function devSave() {
 async function loadSettings() {
   try {
     const c = await api('/api/config');
-    ['host','port','tuners','device_id','refresh_hours','refresh_hour'].forEach(k => {
+    ['host','port','device_id','refresh_hours','refresh_hour'].forEach(k => {
       const el = document.getElementById('cfg-' + k);
       if (el) el.value = c[k] ?? (k==='refresh_hour' ? '-1' : '');
     });
@@ -3190,12 +3190,11 @@ async function loadSettings() {
 
 async function saveSettings() {
   const cfg = {};
-  ['host','port','tuners','device_id','refresh_hours','refresh_hour'].forEach(k => {
+  ['host','port','device_id','refresh_hours','refresh_hour'].forEach(k => {
     const el = document.getElementById('cfg-' + k);
     if (el) cfg[k] = el.value;
   });
   cfg.port          = parseInt(cfg.port)   || 5004;
-  cfg.tuners        = parseInt(cfg.tuners) || 6;
   cfg.refresh_hours = parseFloat(cfg.refresh_hours) || 0;
   cfg.refresh_hour  = parseInt(cfg.refresh_hour) ?? -1;
   const ffEl = document.getElementById('cfg-use_ffmpeg');
@@ -3627,11 +3626,6 @@ UI_HTML = """<!DOCTYPE html>
         <div class="form-row">
           <label>Port</label>
           <input type="number" id="cfg-port" value="5004" style="width:120px">
-        </div>
-        <div class="form-row">
-          <label>Tuner Count</label>
-          <input type="number" id="cfg-tuners" value="6" style="width:120px">
-          <span class="hint">Max simultaneous streams reported to Plex / Emby / Jellyfin</span>
         </div>
         <div class="form-row">
           <label>Device ID</label>

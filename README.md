@@ -52,4 +52,4 @@ Requires Python 3.8+ and `ffmpeg` on your `PATH`.
 
 ## License
 
-Personal project — use at your own risk.
+Released under the [MIT License](LICENSE).
